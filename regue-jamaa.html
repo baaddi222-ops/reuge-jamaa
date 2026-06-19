@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Regue Jamaa — Restaurant & Café, Médina de Marrakech</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --clay:#B85C36;
+    --clay-dark:#8C4426;
+    --indigo:#16223B;
+    --indigo-deep:#0D1526;
+    --gold:#D9A441;
+    --sage:#6F8F6B;
+    --parchment:#F3E8D6;
+    --ink:#241B14;
+    --cream:#FBF5EA;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Jost', sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:600;
+    letter-spacing:0.01em;
+  }
+  a{text-decoration:none;color:inherit;}
+  img{display:block;max-width:100%;}
+
+  /* ===== NAV ===== */
+  .nav{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 6%;
+    background:linear-gradient(180deg, rgba(13,21,38,0.85), rgba(13,21,38,0));
+    transition:background 0.4s;
+  }
+  .nav.scrolled{background:var(--indigo-deep);box-shadow:0 4px 18px rgba(0,0,0,0.25);}
+  .nav .logo{
+    color:var(--cream); font-size:1.4rem; letter-spacing:0.05em; font-weight:700;
+  }
+  .nav .logo span{color:var(--gold);}
+  .nav ul{display:flex; gap:34px; list-style:none;}
+  .nav ul a{color:var(--cream); font-size:0.85rem; letter-spacing:0.12em; text-transform:uppercase; opacity:0.85; transition:opacity .3s, color .3s;}
+  .nav ul a:hover{opacity:1; color:var(--gold);}
+  .nav-burger{display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none;}
+  .nav-burger span{width:24px; height:2px; background:var(--cream);}
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative; height:100vh; min-height:560px;
+    display:flex; align-items:flex-end;
+    overflow:hidden;
+  }
+  .hero img{
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+    filter:brightness(0.55) saturate(1.05);
+  }
+  .hero::after{
+    content:'';
+    position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(13,21,38,0.35) 0%, rgba(13,21,38,0.15) 35%, rgba(13,21,38,0.92) 100%);
+  }
+  .hero-content{
+    position:relative; z-index:2; padding:0 6% 9% 6%; max-width:920px;
+  }
+  .hero-eyebrow{
+    color:var(--gold); letter-spacing:0.25em; text-transform:uppercase; font-size:0.78rem;
+    display:flex; align-items:center; gap:14px; margin-bottom:18px;
+  }
+  .hero-eyebrow::before{content:''; width:34px; height:1px; background:var(--gold); display:inline-block;}
+  .hero h1{
+    color:var(--cream); font-size:clamp(3rem, 9vw, 6.4rem); line-height:0.95; font-style:italic; font-weight:700;
+  }
+  .hero p.tag{
+    color:var(--parchment); font-size:1.15rem; max-width:520px; margin-top:22px; line-height:1.6; font-weight:300;
+  }
+  .hero-cta{
+    margin-top:34px; display:flex; gap:18px; flex-wrap:wrap;
+  }
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:15px 30px; border-radius:2px; font-size:0.82rem; letter-spacing:0.14em; text-transform:uppercase;
+    border:1px solid transparent; transition:all .3s;
+  }
+  .btn-gold{background:var(--gold); color:var(--indigo-deep); font-weight:600;}
+  .btn-gold:hover{background:#ECC06B;}
+  .btn-outline{border-color:rgba(243,232,214,0.5); color:var(--cream);}
+  .btn-outline:hover{border-color:var(--cream); background:rgba(255,255,255,0.06);}
+
+  /* ===== Section generic ===== */
+  section{padding:110px 6%;}
+  .eyebrow{
+    color:var(--clay); letter-spacing:0.25em; text-transform:uppercase; font-size:0.78rem; margin-bottom:16px;
+    display:flex; align-items:center; gap:14px;
+  }
+  .eyebrow::before{content:''; width:34px; height:1px; background:var(--clay); display:inline-block;}
+  .sec-title{font-size:clamp(2.2rem, 4vw, 3.4rem); font-style:italic; margin-bottom:26px;}
+
+  /* ===== ABOUT ===== */
+  .about{
+    background:var(--cream);
+    display:grid; grid-template-columns:1.1fr 1fr; gap:70px; align-items:center;
+  }
+  .about-copy p{font-size:1.05rem; line-height:1.85; color:#4a3c2e; margin-bottom:18px; max-width:520px;}
+  .about-stats{display:flex; gap:40px; margin-top:36px;}
+  .about-stats div{border-left:2px solid var(--clay); padding-left:16px;}
+  .about-stats .num{font-family:'Cormorant Garamond',serif; font-size:2.1rem; font-style:italic; color:var(--clay-dark); font-weight:700;}
+  .about-stats .lab{font-size:0.75rem; letter-spacing:0.1em; text-transform:uppercase; color:#6b5a47;}
+  .about-img{position:relative;}
+  .about-img img{border-radius:3px; box-shadow:0 30px 60px -20px rgba(40,25,10,0.35);}
+  .about-img .frame{
+    position:absolute; top:-22px; right:-22px; bottom:22px; left:22px;
+    border:1.5px solid var(--gold); border-radius:3px; z-index:-1;
+  }
+
+  /* ===== MENU ===== */
+  .menu{background:var(--indigo); color:var(--parchment); position:relative;}
+  .menu .eyebrow, .menu .eyebrow::before{color:var(--gold); background:var(--gold);}
+  .menu .sec-title{color:var(--cream);}
+  .menu-intro{max-width:600px; color:#cdd3e0; line-height:1.8; margin-bottom:60px; font-size:1.02rem;}
+  .menu-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(280px,1fr)); gap:0; border-top:1px solid rgba(217,164,65,0.25);}
+  .menu-cat{padding:38px 26px; border-bottom:1px solid rgba(217,164,65,0.25); border-right:1px solid rgba(217,164,65,0.25);}
+  .menu-cat h3{color:var(--gold); font-style:italic; font-size:1.5rem; margin-bottom:18px; display:flex; align-items:center; gap:10px;}
+  .menu-cat h3 svg{flex-shrink:0;}
+  .menu-row{display:flex; justify-content:space-between; gap:14px; padding:9px 0; border-bottom:1px dotted rgba(243,232,214,0.18); font-size:0.92rem;}
+  .menu-row:last-child{border-bottom:none;}
+  .menu-row .name{color:#e7e2d4;}
+  .menu-row .price{color:var(--gold); font-weight:500; white-space:nowrap;}
+  .menu-note{
+    margin-top:50px; padding:24px 28px; border:1px solid rgba(217,164,65,0.35); border-radius:3px;
+    font-size:0.9rem; color:#d7d1c2; max-width:640px; line-height:1.7;
+  }
+  .menu-note b{color:var(--gold);}
+  .menu-photos{display:flex; gap:18px; margin-top:50px; flex-wrap:wrap;}
+  .menu-photos a{flex:1; min-width:220px; position:relative; overflow:hidden; border-radius:3px;}
+  .menu-photos img{width:100%; height:260px; object-fit:cover; transition:transform .5s;}
+  .menu-photos a:hover img{transform:scale(1.06);}
+  .menu-photos .lbl{
+    position:absolute; bottom:0; left:0; right:0; padding:14px 16px;
+    background:linear-gradient(180deg, transparent, rgba(13,21,38,0.85));
+    font-size:0.78rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold);
+  }
+
+  /* ===== GALLERY ===== */
+  .gallery{background:var(--cream);}
+  .gal-grid{
+    display:grid; grid-template-columns:1.3fr 1fr 1fr; grid-template-rows:280px 280px; gap:16px;
+  }
+  .gal-grid figure{position:relative; overflow:hidden; border-radius:3px; margin:0;}
+  .gal-grid figure:first-child{grid-row:1 / 3;}
+  .gal-grid img{width:100%; height:100%; object-fit:cover; transition:transform .6s;}
+  .gal-grid figure:hover img{transform:scale(1.07);}
+  .gal-grid figcaption{
+    position:absolute; bottom:14px; left:16px; color:#fff; font-size:0.78rem; letter-spacing:0.08em;
+    text-transform:uppercase; text-shadow:0 2px 8px rgba(0,0,0,0.6);
+  }
+
+  /* ===== LOCATION / HOURS ===== */
+  .info{
+    background:var(--parchment);
+    display:grid; grid-template-columns:1fr 1fr; gap:60px;
+  }
+  .info-card h3{font-style:italic; font-size:1.6rem; color:var(--clay-dark); margin-bottom:18px;}
+  .info-list{list-style:none; line-height:2.1; font-size:0.98rem;}
+  .info-list b{display:inline-block; width:130px; color:var(--clay-dark); font-weight:600;}
+  .map-embed{border:none; width:100%; height:340px; border-radius:3px; filter:sepia(0.08);}
+
+  /* ===== WHATSAPP RESERVATION ===== */
+  .reserve{
+    background:var(--indigo-deep);
+    color:var(--cream);
+    text-align:center;
+    position:relative;
+  }
+  .reserve .sec-title{color:var(--cream); margin-bottom:14px;}
+  .reserve-intro{color:#c4c9d6; max-width:520px; margin:0 auto 46px; line-height:1.7;}
+  .res-form{
+    max-width:560px; margin:0 auto; display:grid; gap:18px; text-align:left;
+    background:rgba(243,232,214,0.04); border:1px solid rgba(217,164,65,0.25); padding:38px; border-radius:4px;
+  }
+  .res-row{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+  .res-form label{font-size:0.74rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); display:block; margin-bottom:7px;}
+  .res-form input, .res-form select, .res-form textarea{
+    width:100%; padding:12px 14px; background:rgba(255,255,255,0.04); border:1px solid rgba(243,232,214,0.25);
+    color:var(--cream); border-radius:2px; font-family:'Jost'; font-size:0.92rem;
+  }
+  .res-form input:focus, .res-form select:focus, .res-form textarea:focus{outline:2px solid var(--gold); border-color:var(--gold);}
+  .res-form select option{color:#000;}
+  .res-submit{
+    margin-top:6px; background:#25D366; color:#06320f; border:none; padding:16px; border-radius:2px;
+    font-size:0.85rem; letter-spacing:0.14em; text-transform:uppercase; font-weight:600; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; gap:10px; transition:background .3s;
+  }
+  .res-submit:hover{background:#2fe077;}
+  .res-note{font-size:0.78rem; color:#8f97ab; margin-top:14px; text-align:center;}
+
+  .wa-float{
+    position:fixed; bottom:26px; right:26px; z-index:90;
+    width:60px; height:60px; border-radius:50%; background:#25D366;
+    display:flex; align-items:center; justify-content:center; box-shadow:0 8px 24px rgba(0,0,0,0.3);
+    transition:transform .3s;
+  }
+  .wa-float:hover{transform:scale(1.08);}
+
+  /* ===== FOOTER ===== */
+  footer{background:var(--indigo-deep); color:#8f97ab; padding:50px 6% 30px; text-align:center; font-size:0.85rem;}
+  footer .fname{font-family:'Cormorant Garamond',serif; font-style:italic; color:var(--gold); font-size:1.3rem; margin-bottom:10px;}
+  footer .flinks{margin-top:16px; display:flex; justify-content:center; gap:24px; flex-wrap:wrap;}
+  footer .flinks a{color:#c4c9d6; letter-spacing:0.05em;}
+  footer .flinks a:hover{color:var(--gold);}
+
+  @media(max-width:900px){
+    .nav ul{display:none;}
+    .nav-burger{display:flex;}
+    .about, .info{grid-template-columns:1fr; gap:40px;}
+    .about-img{order:-1;}
+    .gal-grid{grid-template-columns:1fr 1fr; grid-template-rows:200px 200px 200px;}
+    .gal-grid figure:first-child{grid-row:auto; grid-column:1/3; height:240px;}
+    .res-row{grid-template-columns:1fr;}
+    section{padding:80px 6%;}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav" id="navbar">
+  <a href="#top" class="logo">Regue <span>Jamaa</span></a>
+  <ul>
+    <li><a href="#about">L'histoire</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#gallery">Galerie</a></li>
+    <li><a href="#info">Infos & Accès</a></li>
+    <li><a href="#reserve">Réserver</a></li>
+  </ul>
+  <button class="nav-burger" aria-label="Menu" onclick="document.querySelector('.nav ul').style.display = document.querySelector('.nav ul').style.display==='flex'?'none':'flex'; document.querySelector('.nav ul').style.cssText='display:flex;position:absolute;top:64px;right:6%;flex-direction:column;background:#0D1526;padding:18px 26px;border-radius:4px;gap:18px;'">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<header class="hero" id="top">
+  <img src="images/hero.png" alt="Tajine de légumes servi en terrasse le soir, Regue Jamaa Marrakech">
+  <div class="hero-content">
+    <div class="hero-eyebrow">Bab Doukala · Médina de Marrakech</div>
+    <h1>Regue<br>Jamaa</h1>
+    <p class="tag">Un café-restaurant de quartier où l'on s'assoit sur le trottoir, où le tajine mijote depuis le matin, et où chaque thé à la menthe se sert avec le bruit de la médina autour de soi.</p>
+    <div class="hero-cta">
+      <a href="#reserve" class="btn btn-gold">Réserver sur WhatsApp</a>
+      <a href="#menu" class="btn btn-outline">Voir le menu</a>
+    </div>
+  </div>
+</header>
+
+<section class="about" id="about">
+  <div class="about-copy">
+    <div class="eyebrow">Notre histoire</div>
+    <h2 class="sec-title">Une table de quartier,<br>au cœur de la médina</h2>
+    <p>Situé au 91 Rue Fatima Zahra, à deux pas de Bab Doukala, Regue Jamaa est de ces adresses que l'on découvre en marchant et où l'on revient chaque soir de son séjour à Marrakech. On y mange sur le trottoir, entouré de cactus en pot et de murs en raphia tressé, en regardant la vie du quartier passer.</p>
+    <p>La cuisine est familiale et généreuse : pastillas, tajines, couscous, sandwichs et grillades, préparés avec des produits frais et de l'eau minérale. Le service, mené par une équipe chaleureuse, est aussi attentif aux voyageurs qu'aux habitués du quartier.</p>
+    <div class="about-stats">
+      <div><div class="num">3</div><div class="lab">Services par jour</div></div>
+      <div><div class="num">91</div><div class="lab">Rue Fatima Zahra</div></div>
+      <div><div class="num">★ 4.6</div><div class="lab">Avis voyageurs</div></div>
+    </div>
+  </div>
+  <div class="about-img">
+    <div class="frame"></div>
+    <img src="images/terrace.png" alt="Terrasse de nuit du restaurant Regue Jamaa, médina de Marrakech">
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="eyebrow">La carte</div>
+  <h2 class="sec-title">Petit-déjeuner, salades & grillades</h2>
+  <p class="menu-intro">Une carte simple et généreuse, à toute heure de la journée — du petit-déjeuner complet aux pastillas du soir, en passant par les sandwichs, paninis et hamburgers.</p>
+
+  <div class="menu-grid">
+    <div class="menu-cat">
+      <h3>Petit-déjeuner</h3>
+      <div class="menu-row"><span class="name">Petit déjeuner complet</span><span class="price">50 DH</span></div>
+      <div class="menu-row"><span class="name">Omelette nature</span><span class="price">30 DH</span></div>
+      <div class="menu-row"><span class="name">Omelette au fromage</span><span class="price">40 DH</span></div>
+    </div>
+
+    <div class="menu-cat">
+      <h3>Salades</h3>
+      <div class="menu-row"><span class="name">Salade marocaine</span><span class="price">25 DH</span></div>
+      <div class="menu-row"><span class="name">Salade mixte</span><span class="price">25 DH</span></div>
+      <div class="menu-row"><span class="name">Salade chaude</span><span class="price">35 DH</span></div>
+      <div class="menu-row"><span class="name">Soupe marocaine (Harira)</span><span class="price">25 DH</span></div>
+    </div>
+
+    <div class="menu-cat">
+      <h3>Sandwichs & frites</h3>
+      <div class="menu-row"><span class="name">Poulet</span><span class="price">50 DH</span></div>
+      <div class="menu-row"><span class="name">Viande hachée</span><span class="price">50 DH</span></div>
+      <div class="menu-row"><span class="name">Saucisse</span><span class="price">50 DH</span></div>
+      <div class="menu-row"><span class="name">Fromage</span><span class="price">40 DH</span></div>
+      <div class="menu-row"><span class="name">Thon</span><span class="price">40 DH</span></div>
+      <div class="menu-row"><span class="name">Légumes</span><span class="price">30 DH</span></div>
+    </div>
+
+    <div class="menu-cat">
+      <h3>Paninis & frites</h3>
+      <div class="menu-row"><span class="name">Poulet</span><span class="price">55 DH</span></div>
+      <div class="menu-row"><span class="name">Viande hachée</span><span class="price">55 DH</span></div>
+      <div class="menu-row"><span class="name">Saucisse</span><span class="price">55 DH</span></div>
+      <div class="menu-row"><span class="name">Fromage</span><span class="price">45 DH</span></div>
+      <div class="menu-row"><span class="name">Thon</span><span class="price">45 DH</span></div>
+      <div class="menu-row"><span class="name">Légumes</span><span class="price">35 DH</span></div>
+    </div>
+
+    <div class="menu-cat">
+      <h3>Hamburgers</h3>
+      <div class="menu-row"><span class="name">Hamburger</span><span class="price">50 DH</span></div>
+      <div class="menu-row"><span class="name">Hamburger fromage</span><span class="price">60 DH</span></div>
+      <div class="menu-row"><span class="name">Hamburger double</span><span class="price">70 DH</span></div>
+    </div>
+
+    <div class="menu-cat">
+      <h3>Pastillas</h3>
+      <div class="menu-row"><span class="name">Poulet</span><span class="price">60 DH</span></div>
+      <div class="menu-row"><span class="name">Légumes</span><span class="price">50 DH</span></div>
+      <div class="menu-row"><span class="name">Fruits de mer</span><span class="price">75 DH</span></div>
+      <div class="menu-row"><span class="name">Viande hachée</span><span class="price">70 DH</span></div>
+    </div>
+
+    <div class="menu-cat">
+      <h3>Boissons chaudes</h3>
+      <div class="menu-row"><span class="name">Thé à la menthe</span><span class="price">15 DH</span></div>
+      <div class="menu-row"><span class="name">Café noir</span><span class="price">15 DH</span></div>
+      <div class="menu-row"><span class="name">Café crème</span><span class="price">20 DH</span></div>
+      <div class="menu-row"><span class="name">Cappuccino</span><span class="price">25 DH</span></div>
+      <div class="menu-row"><span class="name">Thé aux herbes</span><span class="price">35 DH</span></div>
+      <div class="menu-row"><span class="name">Chocolat chaud</span><span class="price">20 DH</span></div>
+    </div>
+
+    <div class="menu-cat">
+      <h3>Boissons fraîches</h3>
+      <div class="menu-row"><span class="name">Ice coffee</span><span class="price">25 DH</span></div>
+      <div class="menu-row"><span class="name">Ice tea</span><span class="price">25 DH</span></div>
+      <div class="menu-row"><span class="name">Orangina</span><span class="price">25 DH</span></div>
+      <div class="menu-row"><span class="name">Sodas</span><span class="price">20 DH</span></div>
+      <div class="menu-row"><span class="name">Eau 1.5L</span><span class="price">20 DH</span></div>
+      <div class="menu-row"><span class="name">Oulmès 1L</span><span class="price">25 DH</span></div>
+    </div>
+  </div>
+
+  <div class="menu-note">
+    <b>Extras</b> — frites, légumes, semoule ou olives en accompagnement : 20 DH.<br>
+    Tagine et couscous du jour proposés au déjeuner et au dîner — demandez à votre serveur les suggestions du jour à votre arrivée.
+  </div>
+
+  <div class="menu-photos">
+    <a href="images/menu_food.png" target="_blank">
+      <img src="images/menu_food.png" alt="Carte des plats Regue Jamaa">
+      <div class="lbl">Carte des plats</div>
+    </a>
+    <a href="images/menu_drinks.png" target="_blank">
+      <img src="images/menu_drinks.png" alt="Carte des boissons Regue Jamaa">
+      <div class="lbl">Carte des boissons</div>
+    </a>
+  </div>
+</section>
+
+<section class="gallery" id="gallery">
+  <div class="eyebrow">L'ambiance</div>
+  <h2 class="sec-title">Sur le trottoir, sous la médina</h2>
+  <div class="gal-grid">
+    <figure>
+      <img src="images/hero.png" alt="Tajine de légumes en terrasse">
+      <figcaption>Tajine de légumes, dîner en terrasse</figcaption>
+    </figure>
+    <figure>
+      <img src="images/terrace.png" alt="Soirée en terrasse, médina illuminée">
+      <figcaption>Soirée en terrasse</figcaption>
+    </figure>
+    <figure>
+      <img src="images/menu_food.png" alt="Carte des plats">
+      <figcaption>Notre carte</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="info" id="info">
+  <div class="info-card">
+    <div class="eyebrow">Infos pratiques</div>
+    <h3>Horaires & adresse</h3>
+    <ul class="info-list">
+      <li><b>Adresse</b> 91 Rue Fatima Zahra, Bab Doukala, Marrakech 40000</li>
+      <li><b>Horaires</b> Tous les jours, 8h30 – 00h00</li>
+      <li><b>Services</b> Petit-déjeuner · Déjeuner · Dîner · Boissons</li>
+      <li><b>Téléphone</b> +212 661 616 874</li>
+      <li><b>Type de cuisine</b> Marocaine, options végétariennes et végétaliennes</li>
+      <li><b>Ambiance</b> Terrasse sur rue, sièges bas et chaises traditionnelles</li>
+    </ul>
+  </div>
+  <div class="info-card">
+    <h3 style="visibility:hidden;">.</h3>
+    <iframe class="map-embed" loading="lazy" src="https://www.google.com/maps?q=91+Rue+Fatima+Zahra,+Marrakech+40000&output=embed"></iframe>
+  </div>
+</section>
+
+<section class="reserve" id="reserve">
+  <div class="eyebrow" style="justify-content:center;">Réservation</div>
+  <h2 class="sec-title">Réservez votre table sur WhatsApp</h2>
+  <p class="reserve-intro">Remplissez vos préférences ci-dessous : un message prérempli s'ouvrira directement dans WhatsApp, à envoyer à l'équipe de Regue Jamaa.</p>
+
+  <form class="res-form" id="resForm" onsubmit="sendWhatsapp(event)">
+    <div>
+      <label for="rname">Nom</label>
+      <input id="rname" type="text" placeholder="Votre nom" required>
+    </div>
+    <div class="res-row">
+      <div>
+        <label for="rdate">Date</label>
+        <input id="rdate" type="date" required>
+      </div>
+      <div>
+        <label for="rtime">Heure</label>
+        <input id="rtime" type="time" required>
+      </div>
+    </div>
+    <div class="res-row">
+      <div>
+        <label for="rguests">Nombre de personnes</label>
+        <select id="rguests">
+          <option>1 personne</option>
+          <option selected>2 personnes</option>
+          <option>3 personnes</option>
+          <option>4 personnes</option>
+          <option>5 personnes</option>
+          <option>6 personnes et +</option>
+        </select>
+      </div>
+      <div>
+        <label for="rmeal">Service</label>
+        <select id="rmeal">
+          <option>Petit-déjeuner</option>
+          <option selected>Déjeuner</option>
+          <option>Dîner</option>
+        </select>
+      </div>
+    </div>
+    <div>
+      <label for="rnote">Demande particulière (optionnel)</label>
+      <textarea id="rnote" rows="3" placeholder="Table en terrasse, allergie, accessibilité fauteuil roulant…"></textarea>
+    </div>
+    <button class="res-submit" type="submit">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="#06320f"><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.555 4.116 1.524 5.853L0 24l6.335-1.483A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm6.06 16.94c-.27.762-1.554 1.46-2.16 1.55-.55.083-1.247.117-2.01-.127-.464-.15-1.06-.35-1.82-.69-3.205-1.385-5.3-4.6-5.46-4.815-.16-.215-1.31-1.74-1.31-3.32 0-1.58.83-2.36 1.12-2.68.29-.32.64-.4.85-.4.215 0 .43.002.615.012.197.01.46-.075.72.55.27.645.91 2.225.99 2.385.08.16.135.345.027.55-.107.205-.16.335-.32.515-.16.18-.335.4-.48.54-.16.15-.327.31-.14.61.187.3.83 1.37 1.78 2.22 1.225 1.09 2.26 1.43 2.61 1.59.27.125.43.105.59-.063.16-.168.685-.798.868-1.072.182-.273.365-.227.615-.137.25.09 1.59.75 1.86.886.27.137.45.205.515.32.067.115.067.667-.203 1.43z"/></svg>
+      Ouvrir WhatsApp
+    </button>
+  </form>
+  <p class="res-note">En appuyant sur "Ouvrir WhatsApp", votre message est préparé automatiquement — la réservation n'est confirmée qu'une fois envoyée et validée par le restaurant.</p>
+</section>
+
+<a class="wa-float" href="https://wa.me/212661616874" target="_blank" aria-label="Contacter sur WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.555 4.116 1.524 5.853L0 24l6.335-1.483A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm6.06 16.94c-.27.762-1.554 1.46-2.16 1.55-.55.083-1.247.117-2.01-.127-.464-.15-1.06-.35-1.82-.69-3.205-1.385-5.3-4.6-5.46-4.815-.16-.215-1.31-1.74-1.31-3.32 0-1.58.83-2.36 1.12-2.68.29-.32.64-.4.85-.4.215 0 .43.002.615.012.197.01.46-.075.72.55.27.645.91 2.225.99 2.385.08.16.135.345.027.55-.107.205-.16.335-.32.515-.16.18-.335.4-.48.54-.16.15-.327.31-.14.61.187.3.83 1.37 1.78 2.22 1.225 1.09 2.26 1.43 2.61 1.59.27.125.43.105.59-.063.16-.168.685-.798.868-1.072.182-.273.365-.227.615-.137.25.09 1.59.75 1.86.886.27.137.45.205.515.32.067.115.067.667-.203 1.43z"/></svg>
+</a>
+
+<footer>
+  <div class="fname">Regue Jamaa</div>
+  <div>91 Rue Fatima Zahra, Bab Doukala, Marrakech 40000, Maroc</div>
+  <div class="flinks">
+    <a href="tel:+212661616874">+212 661 616 874</a>
+    <a href="https://wa.me/212661616874" target="_blank">WhatsApp</a>
+    <a href="https://www.instagram.com/regue_jamaa/" target="_blank">Instagram</a>
+    <a href="#top">Retour en haut</a>
+  </div>
+  <div style="margin-top:24px; opacity:0.6;">© 2026 Regue Jamaa. Tous droits réservés.</div>
+</footer>
+
+<script>
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  function sendWhatsapp(e){
+    e.preventDefault();
+    const name = document.getElementById('rname').value;
+    const date = document.getElementById('rdate').value;
+    const time = document.getElementById('rtime').value;
+    const guests = document.getElementById('rguests').value;
+    const meal = document.getElementById('rmeal').value;
+    const note = document.getElementById('rnote').value;
+
+    let msg = `Bonjour Regue Jamaa, je souhaite réserver une table.\n`;
+    msg += `Nom : ${name}\n`;
+    msg += `Date : ${date}\n`;
+    msg += `Heure : ${time}\n`;
+    msg += `Personnes : ${guests}\n`;
+    msg += `Service : ${meal}\n`;
+    if(note) msg += `Remarque : ${note}\n`;
+
+    const url = `https://wa.me/212661616874?text=${encodeURIComponent(msg)}`;
+    window.open(url, '_blank');
+  }
+</script>
+
+</body>
+</html>
